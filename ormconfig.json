@@ -1,0 +1,20 @@
+{
+  "type": "postgres",
+  "host": "postgrescard",
+  "port": 5432,
+  "username": "admin",
+  "password": "admin",
+  "database": "electroniccard",
+  "schema": "public",
+  "autoLoadEntities": "false",
+  "migrationsTableName": "migrations",
+  "migrations": ["dist/migrations/*.js"],
+  "cli": {
+    "migrationsDir": "dist/migrations/*.js"
+  },
+  "entities": ["*/app/src/config/../**/*.entity.{js,ts}"],
+  "synchronise": false,
+  "dropSchema": false,
+  "migrationsRun": true,
+  "logging": true
+}

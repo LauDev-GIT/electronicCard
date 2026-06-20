@@ -1,0 +1,29 @@
+version: '2'
+services:
+  webacard:
+    build: .
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - '3000:3000'
+    depends_on:
+      - postgrescard
+    working_dir: /app
+    environment:
+      - DB_NAME=electroniccard
+      - DB_USER=admin
+      - DB_PW=admin
+      - DB_HOST=postgrescard
+      - DB_PORT=5432
+      - DB_SCHAME=public
+
+  postgrescard:
+    image: postgres
+    container_name: postgrescard
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: electroniccard
+    ports:
+      - 5432:5432
